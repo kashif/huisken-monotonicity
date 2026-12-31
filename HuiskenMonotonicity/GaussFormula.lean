@@ -33,9 +33,8 @@ namespace HuiskenMonotonicity
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+variable {Idx : Type*}
 
-omit [Fintype Idx] [DecidableEq Idx] in
 /-- **The derivative of a Gram entry**, by the product rule:
 
   `∂_v g_{jk} = ⟪D²F(v, ∂_j), ∂_k F⟫ + ⟪∂_j F, D²F(v, ∂_k)⟫`. -/
@@ -54,7 +53,6 @@ theorem fderiv_frameGram {F : E₁ → E} {x : E₁} (hF : ContDiffAt ℝ 2 F x)
     frameTangent_apply, secondDerivative_eq_fderiv_fderiv]
   ring
 
-omit [DecidableEq Idx] [Fintype Idx] in
 /-- **The Koszul identity for the pullback metric.**
 
   `⟪D²F(∂_i, ∂_j), ∂_k F⟫ = ½ (∂_i g_{jk} + ∂_j g_{ik} - ∂_k g_{ij})`.
@@ -75,7 +73,6 @@ theorem inner_secondDerivative_frameTangent_eq_koszul {F : E₁ → E} {x : E₁
   rw [s1, s2, s3, real_inner_comm (frameTangent F b x j) (secondDerivative F x (b i) (b k))]
   ring
 
-omit [DecidableEq Idx] [Fintype Idx] in
 /-- The Gram matrix is symmetric as a function, so its directional derivatives are too. -/
 lemma fderiv_frameGram_comm (F : E₁ → E) (b : Idx → E₁) (x v : E₁) (j k : Idx) :
     fderiv ℝ (fun y ↦ frameGram F b y j k) x v =
@@ -84,7 +81,8 @@ lemma fderiv_frameGram_comm (F : E₁ → E) (b : Idx → E₁) (x v : E₁) (j 
     funext fun y ↦ frameGram_symm F b y j k
   rw [h]
 
-omit [DecidableEq Idx] in
+variable [Fintype Idx]
+
 /-- **The contracted Christoffel symbol.**
 
   `g^{ij} ⟪D²F(∂_i, ∂_k), ∂_j F⟫ = ½ g^{ij} ∂_k g_{ij}`.
@@ -125,7 +123,6 @@ theorem sum_inner_secondDerivative_frameTangent_eq_half_trace {F : E₁ → E}
 noncomputable def tangentField (F : E₁ → E) (b : Idx → E₁) (Z : Idx → E₁ → ℝ) (y : E₁) : E :=
   ∑ k, Z k y • frameTangent F b y k
 
-omit [DecidableEq Idx] in
 /-- The derivative of a tangential field, by the product rule:
 
   `∂_v ξ = ∑ k, (∂_v Z^k) ∂_k F + Z^k D²F(v, ∂_k)`. -/
@@ -156,8 +153,8 @@ With Jacobi's formula `½ g^{ij} ∂_k g_{ij} = ∂_k log √det g` the right-ha
 Voss-Weyl divergence `(1/√g) ∂_i(√g Z^i)`, which is the intrinsic divergence of the vector
 field `Z`. So this is the statement that the extrinsic divergence of a tangential field equals
 the intrinsic divergence of the field it pushes forward. -/
-theorem tangentialDivergence_tangentField {F : E₁ → E} {x : E₁} (hF : ContDiffAt ℝ 2 F x)
-    (b : Idx → E₁) {gInv : Idx → Idx → ℝ}
+theorem tangentialDivergence_tangentField [DecidableEq Idx] {F : E₁ → E} {x : E₁}
+    (hF : ContDiffAt ℝ 2 F x) (b : Idx → E₁) {gInv : Idx → Idx → ℝ}
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i)
     {Z : Idx → E₁ → ℝ} (hZ : ∀ k, DifferentiableAt ℝ (Z k) x) :
     tangentialDivergence F (tangentField F b Z) b gInv x =
