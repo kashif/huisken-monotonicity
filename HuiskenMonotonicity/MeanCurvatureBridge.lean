@@ -43,11 +43,9 @@ variable {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E₁ H}
 variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
-variable [T2Space M] [I.Boundaryless]
 
 namespace SmoothImmersion
 
-omit [I.Boundaryless] in
 /-- A smooth immersion in mathlib's sense is a Riemannian isometric immersion of its induced
 metric into the Euclidean space. -/
 theorem isRiemannianIsometricImmersion (f : SmoothImmersion I M E)
@@ -55,14 +53,14 @@ theorem isRiemannianIsometricImmersion (f : SmoothImmersion I M E)
     IsRiemannianIsometricImmersion f.inducedMetric (euclideanMetric (E := E)) f :=
   ⟨hf, fun x u v ↦ by rw [euclideanMetric_inner, inducedMetric_inner]; rfl⟩
 
-omit [T2Space M] [I.Boundaryless] in
 /-- The written-in-charts form of `f` at `p` is its chart representation. -/
 theorem writtenInExtChartAt_eq_chartRep (f : SmoothImmersion I M E) (p : M) :
     writtenInExtChartAt I 𝓘(ℝ, E) p f = f.chartRep p := by
   funext y
   simp [writtenInExtChartAt, chartRep]
 
-omit [T2Space M] in
+variable [I.Boundaryless]
+
 /-- The differential at `p`, read in the chart at `p`. -/
 theorem tangentLinearMapToModel_mfderiv (f : SmoothImmersion I M E) (p : M) (w : E₁) :
     tangentLinearMapToModel (mfderiv I 𝓘(ℝ, E) f p) w =
@@ -82,14 +80,11 @@ theorem secondFundamentalFormModelValue_eq (f : SmoothImmersion I M E) (p : M) (
     Connection.chartChristoffelContraction_euclideanMetric, add_zero,
     f.writtenInExtChartAt_eq_chartRep, secondDerivative, f.tangentLinearMapToModel_mfderiv]
 
-variable [NeZero (Module.finrank ℝ E₁)] [NeZero (Module.finrank ℝ E)]
-
-omit [NeZero (Module.finrank ℝ E₁)] [NeZero (Module.finrank ℝ E)] in
 /-- **The mean curvature vector is the library's.** For a smooth immersion `f` into a Euclidean
 space, `SmoothImmersion.meanCurvature` is the metric trace of the library's second fundamental
 form of `f`, as a Riemannian isometric immersion of its induced metric, read in `E` through
 `NormedSpace.fromTangentSpace`. -/
-theorem meanCurvatureVectorAt_eq (f : SmoothImmersion I M E)
+theorem meanCurvatureVectorAt_eq [T2Space M] (f : SmoothImmersion I M E)
     (hf : IsImmersion I 𝓘(ℝ, E) ∞ f) (p : M) :
     NormedSpace.fromTangentSpace (𝕜 := ℝ) (f p)
         ↑(meanCurvatureVectorAt (f.isRiemannianIsometricImmersion hf) p) =
