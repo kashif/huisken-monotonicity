@@ -25,7 +25,6 @@ namespace HuiskenMonotonicity
 open MeasureTheory Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Operator
 
-
 universe u v w
 
 variable {E₁ : Type u} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
