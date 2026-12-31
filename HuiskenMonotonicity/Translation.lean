@@ -31,14 +31,12 @@ variable {E₁ : Type u} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 variable {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E₁ H}
 variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 
 /-- The Borel σ-algebra, matching the one under which `surfaceMeasure` is stated. -/
 local instance instMeasurableSpaceTranslation : MeasurableSpace M := borel M
 
 local instance instBorelSpaceTranslation : BorelSpace M := ⟨rfl⟩
 
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E] in
 /-- Translating a map into `E` does not change its differential. -/
 theorem mvfderiv_sub_const {f : M → E} {p : M} (hf : MDifferentiableAt I 𝓘(ℝ, E) f p) (c : E) :
     mvfderiv I (fun q ↦ f q - c) p = mvfderiv I f p := by
@@ -46,6 +44,8 @@ theorem mvfderiv_sub_const {f : M → E} {p : M} (hf : MDifferentiableAt I 𝓘(
   rw [mvfderiv, mvfderiv, mfderiv_sub hf mdifferentiableAt_const, mfderiv_const]
   ext v
   exact sub_zero _
+
+variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 
 namespace SmoothImmersion
 
@@ -66,8 +66,6 @@ theorem mvfderiv_translate (f : SmoothImmersion I M E) (c : E) (p : M) :
     mvfderiv I (f.translate c) p = mvfderiv I f p :=
   mvfderiv_sub_const (f.contMDiff.mdifferentiableAt (by simp)) c
 
-variable [T2Space M]
-
 /-- Translation does not change the induced metric. -/
 theorem inducedMetric_translate (f : SmoothImmersion I M E) (c : E) :
     (f.translate c).inducedMetric = f.inducedMetric := by
@@ -75,11 +73,11 @@ theorem inducedMetric_translate (f : SmoothImmersion I M E) (c : E) :
   simp only [inducedMetric_inner, mvfderiv_translate]
 
 /-- Translation does not change the surface measure. -/
-theorem surfaceMeasure_translate [SigmaCompactSpace M] (f : SmoothImmersion I M E) (c : E) :
+theorem surfaceMeasure_translate [T2Space M] [SigmaCompactSpace M] (f : SmoothImmersion I M E)
+    (c : E) :
     (f.translate c).surfaceMeasure = f.surfaceMeasure := by
   simp only [surfaceMeasure, inducedMetric_translate]
 
-omit [T2Space M] in
 /-- Translation does not change the derivative of a chart representation. -/
 theorem fderiv_chartRep_translate (f : SmoothImmersion I M E) (c : E) (α : M) :
     fderiv ℝ ((f.translate c).chartRep α) = fderiv ℝ (f.chartRep α) := by
@@ -121,18 +119,18 @@ theorem slice_translate (F : SmoothImmersionFamily I M E) (c : E) (t : ℝ) :
     (F.translate c).slice t = (F.slice t).translate c :=
   rfl
 
-variable [T2Space M]
-
-theorem surfaceMeasure_translate [SigmaCompactSpace M] (F : SmoothImmersionFamily I M E)
-    (c : E) (t : ℝ) : (F.translate c).surfaceMeasure t = F.surfaceMeasure t :=
-  (F.slice t).surfaceMeasure_translate c
-
 /-- Translation preserves mean curvature flow. -/
 theorem IsMeanCurvatureFlowAt.translate {F : SmoothImmersionFamily I M E} {t : ℝ}
     (hmcf : F.IsMeanCurvatureFlowAt t) (c : E) : (F.translate c).IsMeanCurvatureFlowAt t := by
   intro p
   rw [slice_translate, SmoothImmersion.meanCurvature_translate]
   exact (hmcf p).sub_const c
+
+variable [T2Space M]
+
+theorem surfaceMeasure_translate [SigmaCompactSpace M] (F : SmoothImmersionFamily I M E)
+    (c : E) (t : ℝ) : (F.translate c).surfaceMeasure t = F.surfaceMeasure t :=
+  (F.slice t).surfaceMeasure_translate c
 
 variable [I.Boundaryless]
 
