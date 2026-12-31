@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.MeanCurvatureFlow
+public import HuiskenMonotonicity.MeanCurvatureFlow
 
 /-!
 # The monotonicity formula at an arbitrary centre
@@ -15,6 +16,8 @@ reduces it to the formula at the origin: a translation changes neither the induc
 nor the surface measure, nor the mean curvature vector, nor the flow equation, and it turns
 the normal part of the position vector into the normal part of `F - x₀`.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
