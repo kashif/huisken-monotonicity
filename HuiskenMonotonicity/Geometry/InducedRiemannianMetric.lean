@@ -3,15 +3,16 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.SmoothImmersionFamily
-import HuiskenMonotonicity.MetricEvolution
-import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
-import DifferentialGeometry.Topology.Manifold.ChartDifferential
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Regularity
+public import HuiskenMonotonicity.SmoothImmersionFamily
+public import HuiskenMonotonicity.MetricEvolution
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Interior
+public import DifferentialGeometry.Topology.Manifold.ChartDifferential
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Regularity
 
 /-!
 # The induced Riemannian metric and surface measure of an immersion family
@@ -47,6 +48,8 @@ stated with the Borel σ-algebra of `M` installed as a local instance, so this f
 the same one. Any downstream statement about `surfaceMeasure` must use that σ-algebra, which
 is why the measurable structure is *not* taken as an instance parameter here.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
 
