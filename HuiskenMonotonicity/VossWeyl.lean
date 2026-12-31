@@ -3,11 +3,12 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.Geometry.InducedRiemannianMetric
-import HuiskenMonotonicity.GaussFormula
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+public import HuiskenMonotonicity.Geometry.InducedRiemannianMetric
+public import HuiskenMonotonicity.GaussFormula
+public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
 
 /-!
 # The extrinsic divergence of a tangential field is the Voss-Weyl divergence
@@ -29,6 +30,8 @@ supplies Jacobi's formula in chart form, `∂_i √g = (∑_k Γ^k_{ik}) √g` w
 library's chart Gram matrix of the induced metric, read on the model space, is literally the
 `frameGram` of the chart representation against the model basis.
 -/
+
+public section
 
 open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
 
