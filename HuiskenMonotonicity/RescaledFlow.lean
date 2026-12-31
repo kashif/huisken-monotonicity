@@ -92,7 +92,7 @@ end SmoothImmersion
 
 namespace SmoothImmersionFamily
 
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-- `F` satisfies the **rescaled mean curvature flow** equation `∂_s F = Hvec + F` at time
 `s` (Huisken 1990, equation (4)). -/
@@ -105,6 +105,8 @@ theorem continuous_meanCurvature_rescaled (F : SmoothImmersionFamily I M E) {s :
     (hmcf : F.IsRescaledMeanCurvatureFlowAt s) : Continuous (F.slice s).meanCurvature := by
   exact ((F.continuous_of_hasDerivAt hmcf).sub (F.contMDiff_timeSlice s).continuous).congr
     fun p ↦ add_sub_cancel_right _ _
+
+variable [T2Space M]
 
 /-- **The volume element under the rescaled flow** (Huisken's `dμ_s/ds = (n - H²) μ_s`, proof of
 Corollary 3.2): `tr(g⁻¹ ∂_s g) = 2 div_M (Hvec + F) = 2 (n - ‖Hvec‖²)`. -/
