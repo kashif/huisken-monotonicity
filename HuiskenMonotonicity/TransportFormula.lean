@@ -11,9 +11,9 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 /-!
 # The transport formula for a moving surface measure
 
-`DifferentialGeometry.Integral.Measure.volume_variation_formula` differentiates an integral
-against a moving Riemannian measure. Two hypotheses stand between it and Huisken's
-situation, and both are global in time.
+`DifferentialGeometry.Analysis.Integration.Measure.Family.volume_variation_formula`
+differentiates an integral against a moving Riemannian measure. Two hypotheses stand between
+it and Huisken's situation, and both are global in time.
 
 The metric family is fine: `metricFamilyRegularAt_inducedMetricFamily` discharges
 `MetricFamilyRegularAt` for the induced metric family, because a `SmoothImmersionFamily` is
@@ -38,7 +38,7 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open Manifold DifferentialGeometry DifferentialGeometry.Integral.Measure
+open Manifold DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Family
 
 universe u v w
 
@@ -145,9 +145,9 @@ theorem contMDiff_cutoffIntegrand (F : SmoothImmersionFamily I M E) (n : ℕ)
 
 /-- The cut-off integrand is regular in the library's sense. -/
 theorem functionRegularAt_cutoffIntegrand (F : SmoothImmersionFamily I M E) (n : ℕ)
-    {t₀ t : ℝ} (h : t < t₀) (t' : ℝ) :
-    FunctionRegularAt (M := M) (cutoffIntegrand F n h) t' :=
-  FunctionRegularAt.of_contMDiff (I := I) _ (contMDiff_cutoffIntegrand F n h) t'
+    {t₀ t : ℝ} (h : t < t₀) :
+    FunctionRegularAt (M := M) (cutoffIntegrand F n h) :=
+  FunctionRegularAt.of_contMDiff (I := I) _ (contMDiff_cutoffIntegrand F n h)
 
 /-- Near `t` the cut-off integrand is the kernel along the flow. -/
 theorem cutoffIntegrand_eventuallyEq (F : SmoothImmersionFamily I M E) (n : ℕ)
@@ -180,8 +180,8 @@ theorem hasDerivAt_integral_backwardHeatKernel
   have hmeas := F.surfaceMeasure_eq_riemannianMeasureFamily
   rw [hmeas]
   exact volume_variation_formula_of_eventuallyEq (I := I)
-    (F.metricFamilyRegularAt_inducedMetricFamily t)
-    (functionRegularAt_cutoffIntegrand F n h t)
+    F.metricFamilyRegularAt_inducedMetricFamily
+    (functionRegularAt_cutoffIntegrand F n h)
     (cutoffIntegrand_eventuallyEq F n h)
 
 /-- **The transport formula for a time-independent kernel.** For a smooth `K : E → ℝ`,
@@ -203,8 +203,8 @@ theorem hasDerivAt_integral_comp
     fun p ↦ hK.contDiffAt.comp_contMDiffAt (contMDiffAt_flow_swap F p)
   rw [F.surfaceMeasure_eq_riemannianMeasureFamily]
   exact volume_variation_formula_of_eventuallyEq (I := I)
-    (F.metricFamilyRegularAt_inducedMetricFamily t)
-    (FunctionRegularAt.of_contMDiff (I := I) (fun s x ↦ K (F x s)) hsmooth t)
+    F.metricFamilyRegularAt_inducedMetricFamily
+    (FunctionRegularAt.of_contMDiff (I := I) (fun s x ↦ K (F x s)) hsmooth)
     (Filter.Eventually.of_forall fun _ ↦ rfl)
 
 end HuiskenMonotonicity
