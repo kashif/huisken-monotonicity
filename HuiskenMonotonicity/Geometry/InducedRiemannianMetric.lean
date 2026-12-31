@@ -31,7 +31,7 @@ file applies it to the Euclidean metric on the ambient space to obtain
   immersion, and `SmoothImmersionFamily.inducedMetric` for a time slice;
 * `inducedMetricFamily` — the time-indexed family, in the shape
   `ℝ → SmoothRiemannianMetric I M` required by
-  `DifferentialGeometry.Integral.Measure.volume_variation_formula`;
+  `DifferentialGeometry.Analysis.Integration.Measure.Family.volume_variation_formula`;
 * `surfaceMeasure` — the Riemannian volume measure `dμ_t`.
 
 ## The global-in-time immersion hypothesis
@@ -42,10 +42,10 @@ immersion condition of `SmoothImmersionFamily` is therefore quantified over ever
 
 ## Measurable structure
 
-`DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure` is stated with the Borel
-σ-algebra of `M` installed as a local instance, so this file installs the same one. Any
-downstream statement about `surfaceMeasure` must use that σ-algebra, which is why the
-measurable structure is *not* taken as an instance parameter here.
+`DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure` is
+stated with the Borel σ-algebra of `M` installed as a local instance, so this file installs
+the same one. Any downstream statement about `surfaceMeasure` must use that σ-algebra, which
+is why the measurable structure is *not* taken as an instance parameter here.
 -/
 
 open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
@@ -56,8 +56,12 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open Manifold DifferentialGeometry DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Operator (chartGramOnE)
+open Manifold DifferentialGeometry DifferentialGeometry.Analysis.Integration.Measure.Family
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian (riemannianVolumeMeasure)
+open DifferentialGeometry.Geometry.Metric.Coordinates
+  (chartGramMatrix chartGramMatrix_apply chartGramOnE)
+open DifferentialGeometry.Geometry.Coordinates.Frame (chartBasisVecFiber)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
 
 universe u v w
 
@@ -69,7 +73,7 @@ variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 
 /-- The Borel σ-algebra, matching the local instance under which
-`DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure` is stated. -/
+`DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure` is stated. -/
 local instance : MeasurableSpace M := borel M
 
 local instance : BorelSpace M := ⟨rfl⟩
@@ -98,10 +102,10 @@ theorem inducedMetric_inner (f : SmoothImmersion I M E) (p : M) (v w : TangentSp
 forward by `df`. -/
 theorem chartGramMatrix_inducedMetric (f : SmoothImmersion I M E)
     (x₀ x : M) (i j : Fin (Module.finrank ℝ E₁)) :
-    Tensor.Coordinates.chartGramMatrix (I := I) f.inducedMetric x₀ x i j =
-      ⟪mvfderiv I f x (Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i x),
-        mvfderiv I f x (Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j x)⟫_ℝ := by
-  rw [Tensor.Coordinates.chartGramMatrix_apply, inducedMetric_inner]
+    chartGramMatrix (I := I) f.inducedMetric x₀ x i j =
+      ⟪mvfderiv I f x (chartBasisVecFiber (I := I) x₀ i x),
+        mvfderiv I f x (chartBasisVecFiber (I := I) x₀ j x)⟫_ℝ := by
+  rw [chartGramMatrix_apply, inducedMetric_inner]
 
 /-! ### The chart representation
 
@@ -136,8 +140,8 @@ theorem chartGramMatrix_inducedMetric_eq_frameGram_modelBasis [I.Boundaryless]
     (f : SmoothImmersion I M E)
     (x₀ : M) {x : M} (hx : x ∈ (extChartAt I x₀).source)
     (i j : Fin (Module.finrank ℝ E₁)) :
-    Tensor.Coordinates.chartGramMatrix (I := I) f.inducedMetric x₀ x i j =
-      frameGram (f.chartRep x₀) (Tensor.Coordinates.chartModelBasis E₁)
+    chartGramMatrix (I := I) f.inducedMetric x₀ x i j =
+      frameGram (f.chartRep x₀) (chartModelBasis E₁)
         (extChartAt I x₀ x) i j := by
   have hcont : ContinuousAt f x := f.contMDiff.continuous.continuousAt
   have hfx : f x ∈ (extChartAt 𝓘(ℝ, E) (f x)).source := by simp
@@ -147,10 +151,10 @@ theorem chartGramMatrix_inducedMetric_eq_frameGram_modelBasis [I.Boundaryless]
   rw [extChartAt_model_space_eq_id, TangentBundle.continuousLinearMapAt_model_space] at h
   have key : ∀ k : Fin (Module.finrank ℝ E₁),
       fderiv ℝ (f.chartRep x₀) (extChartAt I x₀ x)
-          (Tensor.Coordinates.chartModelBasis E₁ k) =
-        mvfderiv I f x (Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ k x) := by
+          (chartModelBasis E₁ k) =
+        mvfderiv I f x (chartBasisVecFiber (I := I) x₀ k x) := by
     intro k
-    have happ := DFunLike.congr_fun h (Tensor.Coordinates.chartModelBasis E₁ k)
+    have happ := DFunLike.congr_fun h (chartModelBasis E₁ k)
     simp only [PartialEquiv.refl_coe, Function.comp_def, id_eq] at happ
     exact happ
   rw [chartGramMatrix_inducedMetric, frameGram, frameTangent_apply, frameTangent_apply,
@@ -161,7 +165,7 @@ theorem chartGramOnE_inducedMetric [I.Boundaryless] (f : SmoothImmersion I M E)
     (x₀ : M) (i j : Fin (Module.finrank ℝ E₁)) {y : E₁}
     (hy : y ∈ (extChartAt I x₀).target) :
     chartGramOnE (I := I) f.inducedMetric x₀ i j y =
-      frameGram (f.chartRep x₀) (Tensor.Coordinates.chartModelBasis E₁) y i j := by
+      frameGram (f.chartRep x₀) (chartModelBasis E₁) y i j := by
   have hmem : (extChartAt I x₀).symm y ∈ (extChartAt I x₀).source :=
     (extChartAt I x₀).map_target hy
   have hyy : extChartAt I x₀ ((extChartAt I x₀).symm y) = y := (extChartAt I x₀).right_inv hy
@@ -187,7 +191,7 @@ def inducedMetric (F : SmoothImmersionFamily I M E) (t : ℝ) : SmoothRiemannian
   (F.slice t).inducedMetric
 
 /-- The time-indexed family of induced metrics, in the shape consumed by
-`DifferentialGeometry.Integral.Measure.volume_variation_formula`. -/
+`DifferentialGeometry.Analysis.Integration.Measure.Family.volume_variation_formula`. -/
 def inducedMetricFamily (F : SmoothImmersionFamily I M E) :
     ℝ → SmoothRiemannianMetric I M :=
   fun t ↦ F.inducedMetric t
@@ -242,8 +246,8 @@ theorem chartGramMatrix_inducedMetric_eq_frameGram_modelBasis [I.Boundaryless]
     (F : SmoothImmersionFamily I M E) (t : ℝ)
     (x₀ : M) {x : M} (hx : x ∈ (extChartAt I x₀).source)
     (i j : Fin (Module.finrank ℝ E₁)) :
-    Tensor.Coordinates.chartGramMatrix (I := I) (F.inducedMetric t) x₀ x i j =
-      frameGram (F.chartRep t x₀) (Tensor.Coordinates.chartModelBasis E₁)
+    chartGramMatrix (I := I) (F.inducedMetric t) x₀ x i j =
+      frameGram (F.chartRep t x₀) (chartModelBasis E₁)
         (extChartAt I x₀ x) i j :=
   (F.slice t).chartGramMatrix_inducedMetric_eq_frameGram_modelBasis x₀ hx i j
 
@@ -259,7 +263,7 @@ theorem chartGramOnE_inducedMetricFamily [I.Boundaryless]
     (x₀ : M) (i j : Fin (Module.finrank ℝ E₁)) (t : ℝ) {y : E₁}
     (hy : y ∈ (extChartAt I x₀).target) :
     chartGramOnE (I := I) (F.inducedMetricFamily t) x₀ i j y =
-      frameGram (F.chartRep t x₀) (Tensor.Coordinates.chartModelBasis E₁) y i j :=
+      frameGram (F.chartRep t x₀) (chartModelBasis E₁) y i j :=
   (F.slice t).chartGramOnE_inducedMetric x₀ i j hy
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [T2Space M] in
@@ -308,16 +312,16 @@ theorem continuousOn_chartGramOnE_inducedMetricFamily [I.Boundaryless]
       (fun p : ℝ × E₁ ↦ fderiv ℝ (F.spaceTimeChartRep x₀) p ((0 : ℝ), v))
       (Set.univ ×ˢ (extChartAt I x₀).target) := fun v ↦
     ((ContinuousLinearMap.apply ℝ E ((0 : ℝ), v)).continuous).comp_continuousOn hfd
-  refine ((hev (Tensor.Coordinates.chartModelBasis E₁ i)).inner
-    (hev (Tensor.Coordinates.chartModelBasis E₁ j))).congr ?_
+  refine ((hev (chartModelBasis E₁ i)).inner
+    (hev (chartModelBasis E₁ j))).congr ?_
   intro p hp
   dsimp only
   rw [chartGramOnE_inducedMetricFamily F x₀ i j p.1 hp.2, frameGram,
     frameTangent_apply, frameTangent_apply,
     fderiv_chartRep_eq_fderiv_spaceTimeChartRep F x₀ hp
-      (Tensor.Coordinates.chartModelBasis E₁ i),
+      (chartModelBasis E₁ i),
     fderiv_chartRep_eq_fderiv_spaceTimeChartRep F x₀ hp
-      (Tensor.Coordinates.chartModelBasis E₁ j)]
+      (chartModelBasis E₁ j)]
 
 /-! ### The derivative of the chart Gram entries, and its continuity
 
@@ -330,12 +334,12 @@ velocity and the normality enter only later, when the *value* of the trace is ev
 /-- The time derivative of the chart Gram entries, in chart-representation form. -/
 noncomputable def chartGramDeriv (F : SmoothImmersionFamily I M E) (x₀ : M)
     (i j : Fin (Module.finrank ℝ E₁)) (t : ℝ) (y : E₁) : ℝ :=
-  ⟪fderiv ℝ (F.spaceTimeChartRep x₀) (t, y) ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ i),
+  ⟪fderiv ℝ (F.spaceTimeChartRep x₀) (t, y) ((0 : ℝ), chartModelBasis E₁ i),
       fderiv ℝ (fderiv ℝ (F.spaceTimeChartRep x₀)) (t, y) ((1 : ℝ), (0 : E₁))
-        ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ j)⟫_ℝ +
+        ((0 : ℝ), chartModelBasis E₁ j)⟫_ℝ +
     ⟪fderiv ℝ (fderiv ℝ (F.spaceTimeChartRep x₀)) (t, y) ((1 : ℝ), (0 : E₁))
-        ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ i),
-      fderiv ℝ (F.spaceTimeChartRep x₀) (t, y) ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ j)⟫_ℝ
+        ((0 : ℝ), chartModelBasis E₁ i),
+      fderiv ℝ (F.spaceTimeChartRep x₀) (t, y) ((0 : ℝ), chartModelBasis E₁ j)⟫_ℝ
 
 /-- **The derivative property.** The first field of
 `MetricFamilyRegularAt.of_chartGramOnE`. -/
@@ -344,7 +348,7 @@ theorem hasDerivAt_chartGramMatrix_chartGramDeriv [I.Boundaryless]
     (x₀ : M) (i j : Fin (Module.finrank ℝ E₁)) (t : ℝ) {x : M}
     (hx : x ∈ (trivializationAt E₁ (TangentSpace I) x₀).baseSet) :
     HasDerivAt
-      (fun s : ℝ ↦ Tensor.Coordinates.chartGramMatrix (I := I)
+      (fun s : ℝ ↦ chartGramMatrix (I := I)
         (F.inducedMetricFamily s) x₀ x i j)
       (F.chartGramDeriv x₀ i j t (extChartAt I x₀ x)) t := by
   have hxs : x ∈ (extChartAt I x₀).source :=
@@ -357,27 +361,27 @@ theorem hasDerivAt_chartGramMatrix_chartGramDeriv [I.Boundaryless]
   have hΦ : ContDiffAt ℝ 2 (F.spaceTimeChartRep x₀) (t, extChartAt I x₀ x) :=
     ((F.contDiffOn_spaceTimeChartRep x₀).contDiffAt (hs.mem_nhds hmem)).of_le (by norm_num)
   -- rewrite the function of `s` into chart-representation form
-  have hfun : (fun s : ℝ ↦ Tensor.Coordinates.chartGramMatrix (I := I)
+  have hfun : (fun s : ℝ ↦ chartGramMatrix (I := I)
         (F.inducedMetricFamily s) x₀ x i j)
       = fun s : ℝ ↦
         ⟪fderiv ℝ (F.spaceTimeChartRep x₀) (s, extChartAt I x₀ x)
-            ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ i),
+            ((0 : ℝ), chartModelBasis E₁ i),
           fderiv ℝ (F.spaceTimeChartRep x₀) (s, extChartAt I x₀ x)
-            ((0 : ℝ), Tensor.Coordinates.chartModelBasis E₁ j)⟫_ℝ := by
+            ((0 : ℝ), chartModelBasis E₁ j)⟫_ℝ := by
     funext s
     rw [inducedMetricFamily_apply,
       chartGramMatrix_inducedMetric_eq_frameGram_modelBasis F s x₀ hxs i j,
       frameGram, frameTangent_apply, frameTangent_apply,
       fderiv_chartRep_eq_fderiv_spaceTimeChartRep F x₀
         (p := (s, extChartAt I x₀ x)) ⟨Set.mem_univ _, hy⟩
-        (Tensor.Coordinates.chartModelBasis E₁ i),
+        (chartModelBasis E₁ i),
       fderiv_chartRep_eq_fderiv_spaceTimeChartRep F x₀
         (p := (s, extChartAt I x₀ x)) ⟨Set.mem_univ _, hy⟩
-        (Tensor.Coordinates.chartModelBasis E₁ j)]
+        (chartModelBasis E₁ j)]
   rw [hfun]
   exact HasDerivAt.inner ℝ
-    (hasDerivAt_fderiv_partial_time hΦ (Tensor.Coordinates.chartModelBasis E₁ i))
-    (hasDerivAt_fderiv_partial_time hΦ (Tensor.Coordinates.chartModelBasis E₁ j))
+    (hasDerivAt_fderiv_partial_time hΦ (chartModelBasis E₁ i))
+    (hasDerivAt_fderiv_partial_time hΦ (chartModelBasis E₁ j))
 
 omit [T2Space M] in
 /-- **Joint continuity of the derivative.** The third field of
@@ -405,21 +409,20 @@ theorem continuousOn_chartGramDeriv [I.Boundaryless]
     ((ContinuousLinearMap.apply ℝ E ((0 : ℝ), v)).continuous).comp_continuousOn
       (((ContinuousLinearMap.apply ℝ ((ℝ × E₁) →L[ℝ] E) ((1 : ℝ), (0 : E₁))).continuous)
         |>.comp_continuousOn hfd2)
-  exact ((hev (Tensor.Coordinates.chartModelBasis E₁ i)).inner
-      (hev2 (Tensor.Coordinates.chartModelBasis E₁ j))).add
-    ((hev2 (Tensor.Coordinates.chartModelBasis E₁ i)).inner
-      (hev (Tensor.Coordinates.chartModelBasis E₁ j)))
+  exact ((hev (chartModelBasis E₁ i)).inner
+      (hev2 (chartModelBasis E₁ j))).add
+    ((hev2 (chartModelBasis E₁ i)).inner
+      (hev (chartModelBasis E₁ j)))
 
 /-- **The induced metric family is regular.**
 
 Discharges the regularity hypothesis of
-`DifferentialGeometry.Integral.Measure.volume_variation_formula` for the induced metric
-family of a smooth immersion family, from smoothness alone. The library assumes this
+`DifferentialGeometry.Analysis.Integration.Measure.Family.volume_variation_formula` for the
+induced metric family of a smooth immersion family, from smoothness alone. The library assumes this
 hypothesis wherever it needs it and never constructs it. -/
 theorem metricFamilyRegularAt_inducedMetricFamily [I.Boundaryless]
-    (F : SmoothImmersionFamily I M E)
-    (t₀ : ℝ) :
-    MetricFamilyRegularAt (I := I) (F.inducedMetricFamily) t₀ :=
+    (F : SmoothImmersionFamily I M E) :
+    MetricFamilyRegularAt (I := I) (F.inducedMetricFamily) :=
   MetricFamilyRegularAt.of_chartGramOnE (I := I)
     (fun x₀ i j ↦ F.chartGramDeriv x₀ i j)
     (fun x₀ i j t _ hx ↦
