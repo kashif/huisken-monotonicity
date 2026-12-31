@@ -87,7 +87,7 @@ theorem secondFundamentalFormModelValue_eq (f : SmoothImmersion I M E) (p : M) (
 space, `SmoothImmersion.meanCurvature` is the metric trace of the library's second fundamental
 form of `f`, as a Riemannian isometric immersion of its induced metric, read in `E` through
 `NormedSpace.fromTangentSpace`. -/
-theorem meanCurvatureVectorAt_eq [T2Space M] (f : SmoothImmersion I M E)
+theorem meanCurvatureVectorAt_eq (f : SmoothImmersion I M E)
     (hf : IsImmersion I 𝓘(ℝ, E) ∞ f) (p : M) :
     NormedSpace.fromTangentSpace (𝕜 := ℝ) (f p)
         ↑(meanCurvatureVectorAt (f.isRiemannianIsometricImmersion hf) p) =
