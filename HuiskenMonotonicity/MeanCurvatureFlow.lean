@@ -188,7 +188,7 @@ theorem inner_meanCurvature_mvfderiv (f : SmoothImmersion I M E) (p : M)
 
 /-- The mean curvature vector at a point is orthogonal to the tangent vectors of the chart
 representation in *any* chart containing it. -/
-theorem inner_meanCurvature_fderiv_chartRep [T2Space M] (f : SmoothImmersion I M E)
+theorem inner_meanCurvature_fderiv_chartRep (f : SmoothImmersion I M E)
     (α : M) {z : E₁} (hz : z ∈ (extChartAt I α).target) (v : E₁) :
     ⟪f.meanCurvature ((extChartAt I α).symm z), fderiv ℝ (f.chartRep α) z v⟫_ℝ = 0 := by
   set x := (extChartAt I α).symm z
@@ -339,7 +339,7 @@ theorem inner_meanCurvature_meanCurvatureVectorFrame (f : SmoothImmersion I M E)
 /-- **`div_M Hvec = -‖Hvec‖²`.** For a field `ξ` on the chart that is the mean curvature vector
 near the point, its tangential divergence is `-‖Hvec‖²`: `Hvec` is normal, and the divergence
 of a normal field is `-⟪ξ, Hvec⟫`. -/
-theorem tangentialDivergence_eq_neg_norm_sq_meanCurvature [T2Space M] (f : SmoothImmersion I M E)
+theorem tangentialDivergence_eq_neg_norm_sq_meanCurvature (f : SmoothImmersion I M E)
     (x : M) {ξ : E₁ → E} (hξ : DifferentiableAt ℝ ξ (extChartAt I x x))
     (heq : ∀ᶠ z in 𝓝 (extChartAt I x x), ξ z = f.meanCurvature ((extChartAt I x).symm z)) :
     tangentialDivergence (f.chartRep x) ξ (chartModelBasis E₁)
@@ -374,7 +374,7 @@ theorem continuous_meanCurvature (F : SmoothImmersionFamily I M E) {t : ℝ}
 
 /-- **The volume element under mean curvature flow** (Huisken's `∂_t μ_t = -H² μ_t`, from [7,
 Corollary 3.6] in his paper): `tr(g⁻¹ ∂_t g) = 2 div_M Hvec = -2 ‖Hvec‖²`. -/
-theorem traceTimeDerivMetric_of_isMeanCurvatureFlowAt [T2Space M] (F : SmoothImmersionFamily I M E)
+theorem traceTimeDerivMetric_of_isMeanCurvatureFlowAt (F : SmoothImmersionFamily I M E)
     {t : ℝ} (hmcf : F.IsMeanCurvatureFlowAt t) (x : M) :
     traceTimeDerivMetric (I := I) F.inducedMetricFamily t x =
       -2 * ‖(F.slice t).meanCurvature x‖ ^ 2 := by
