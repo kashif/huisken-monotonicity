@@ -174,6 +174,8 @@ theorem hasDerivAt_extendAt (G : ImmersionFlowOn I M E J) {t : ℝ} (ht : t ∈ 
     filter_upwards [G.eventually_extendAt ht] with s hs
     exact hs.2 p
 
+section
+
 variable [T2Space M]
 
 /-- A mean curvature flow on `J` extends to a family moving by mean curvature at `t`. -/
@@ -260,6 +262,8 @@ theorem antitoneOn_integral (G : ImmersionFlowOn I M E J) (hJ : Convex ℝ J)
       mul_nonneg (backwardHeatKernel_pos hs.2 _).le (sq_nonneg _)),
       G.huisken_monotonicity hmcf x₀ t₀ hs.1 hs.2⟩
 
+end
+
 /-! ## The rescaled flow -/
 
 /-- `G` satisfies the rescaled mean curvature flow equation `∂_s G = Hvec + G` at every time
@@ -267,13 +271,14 @@ of `J` (Huisken 1990, equation (4)). -/
 def IsRescaledMeanCurvatureFlow (G : ImmersionFlowOn I M E J) : Prop :=
   ∀ s (hs : s ∈ J) p, HasDerivAt (fun r ↦ G p r) ((G.slice s hs).meanCurvature p + G p s) s
 
-omit [SigmaCompactSpace M] [I.Boundaryless] [CompactSpace M] in
 /-- A rescaled flow on `J` extends to a family satisfying the rescaled equation at `s`. -/
 theorem IsRescaledMeanCurvatureFlow.extendAt {G : ImmersionFlowOn I M E J}
     (hmcf : G.IsRescaledMeanCurvatureFlow) {s : ℝ} (hs : s ∈ J) :
     (G.extendAt hs).IsRescaledMeanCurvatureFlowAt s := fun p ↦ by
   rw [G.slice_extendAt hs, G.extendAt_apply_self hs]
   exact G.hasDerivAt_extendAt hs (hmcf s hs p)
+
+variable [T2Space M] [SigmaCompactSpace M] [I.Boundaryless] [CompactSpace M]
 
 /-- **The rescaled monotonicity formula** (Huisken 1990, Corollary 3.2) for a rescaled flow
 of a closed manifold on an open set of times `J`: at every `s ∈ J`,
