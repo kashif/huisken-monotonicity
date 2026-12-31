@@ -5,7 +5,7 @@ Authors: Kashif Rasul
 -/
 
 import HuiskenMonotonicity.FirstVariationIntegral
-import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+import DifferentialGeometry.Geometry.Submanifold.MeanCurvatureVector
 import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 /-!
@@ -31,9 +31,10 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open Manifold DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
+open Manifold DifferentialGeometry
   DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
-  DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Geodesic.Equation (chartChristoffelContraction)
 
 universe u v w
 
@@ -43,13 +44,6 @@ variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 variable [T2Space M] [I.Boundaryless]
-
-/-- The Christoffel contraction of the Euclidean metric vanishes. -/
-theorem euclideanMetric_chartChristoffelContraction (x v w y : E) :
-    chartChristoffelContraction (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x v w y = 0 := by
-  have h0 : ∀ i j k, chartChristoffel (I := 𝓘(ℝ, E)) (euclideanMetric (E := E)) x i j k y = 0 :=
-    fun i j k ↦ congrFun (euclideanMetric_chartChristoffel_eq_zero x i j k) y
-  simp only [chartChristoffelContraction, h0, zero_mul, Finset.sum_const_zero, zero_smul]
 
 namespace SmoothImmersion
 
@@ -84,9 +78,9 @@ theorem secondFundamentalFormModelValue_eq (f : SmoothImmersion I M E) (p : M) (
       secondDerivative (f.chartRep p) (extChartAt I p p) u v -
         fderiv ℝ (f.chartRep p) (extChartAt I p p)
           (chartChristoffelContraction (I := I) f.inducedMetric p u v (extChartAt I p p)) := by
-  simp only [secondFundamentalFormModelValue, euclideanMetric_chartChristoffelContraction,
-    add_zero, f.writtenInExtChartAt_eq_chartRep, secondDerivative,
-    f.tangentLinearMapToModel_mfderiv]
+  simp only [secondFundamentalFormModelValue,
+    Connection.chartChristoffelContraction_euclideanMetric, add_zero,
+    f.writtenInExtChartAt_eq_chartRep, secondDerivative, f.tangentLinearMapToModel_mfderiv]
 
 variable [NeZero (Module.finrank ℝ E₁)] [NeZero (Module.finrank ℝ E)]
 

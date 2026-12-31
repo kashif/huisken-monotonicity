@@ -14,5 +14,5 @@ import HuiskenMonotonicity.IntervalFlow
 import HuiskenMonotonicity.Rescaling
 import HuiskenMonotonicity.TransportFormula
 import DifferentialGeometry.Analysis.Integration.Measure.Family.Regularity
-import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+import DifferentialGeometry.Geometry.Submanifold.MeanCurvatureVector
 import HuiskenMonotonicity.Examples.ShrinkingSphere
