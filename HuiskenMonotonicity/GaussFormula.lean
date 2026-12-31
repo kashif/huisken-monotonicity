@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.TangentialCalculus
+public import HuiskenMonotonicity.TangentialCalculus
 
 /-!
 # The Gauss formula, in coordinates
@@ -26,6 +27,8 @@ tangential field with the intrinsic divergence of the corresponding vector field
 The proof needs no connection: differentiate `g_{jk} = ⟪∂_j F, ∂_k F⟫` by the product rule,
 form the Koszul combination, and cancel using symmetry of the second derivative.
 -/
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
