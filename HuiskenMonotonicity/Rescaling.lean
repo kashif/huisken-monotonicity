@@ -33,8 +33,10 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
+open MeasureTheory Manifold DifferentialGeometry
   DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramMatrix chartGramMatrix_posDef)
 
 universe u v w
 
