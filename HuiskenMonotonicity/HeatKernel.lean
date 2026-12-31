@@ -86,10 +86,9 @@ geometric step, carried out in `MeanCurvatureFlow.lean`. -/
 
 section Derivatives
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E]
 variable (n : ℕ) (t₀ : ℝ)
 
-omit [InnerProductSpace ℝ E] in
 /-- Time-derivative of the backward heat kernel at fixed `x`. -/
 theorem hasDerivAt_backwardHeatKernel_time {t : ℝ} (hτ : t < t₀) (x : E) :
     HasDerivAt (fun t' ↦ backwardHeatKernel n t₀ t' x)
@@ -157,6 +156,8 @@ theorem hasDerivAt_backwardHeatKernel_time {t : ℝ} (hτ : t < t₀) (x : E) :
   rw [h_pow, hc_def]
   field_simp
   ring
+
+variable [InnerProductSpace ℝ E]
 
 /-- Directional derivative of the backward heat kernel at fixed `t`, in the form
 of a derivative along the parameterised line `s ↦ x + s • v`.
@@ -654,17 +655,15 @@ up to its normalising constant, the time-independent Gaussian `ρ̃(x) = exp(-�
 
 section Rescaled
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E : Type*} [NormedAddCommGroup E]
 
 /-- The rescaled kernel `ρ̃(x) = exp(-‖x‖² / 2)`. -/
 noncomputable def rescaledHeatKernel (x : E) : ℝ :=
   Real.exp (-‖x‖ ^ 2 / 2)
 
-omit [InnerProductSpace ℝ E] in
 lemma rescaledHeatKernel_pos (x : E) : 0 < rescaledHeatKernel x :=
   Real.exp_pos _
 
-omit [InnerProductSpace ℝ E] in
 /-- `ρ̃` is the backward heat kernel at `τ = 1/2`, up to the constant `(2π)^(n/2)`. -/
 theorem rescaledHeatKernel_eq (n : ℕ) (x : E) :
     rescaledHeatKernel x = (2 * Real.pi) ^ ((n : ℝ) / 2) * backwardHeatKernel n (1 / 2) 0 x := by
@@ -675,12 +674,13 @@ theorem rescaledHeatKernel_eq (n : ℕ) (x : E) :
   rw [show (n : ℝ) / 2 + -(n : ℝ) / 2 = 0 by ring, Real.rpow_zero, one_mul]
 
 open scoped ContDiff in
-theorem contDiff_rescaledHeatKernel : ContDiff ℝ ∞ (rescaledHeatKernel (E := E)) :=
+theorem contDiff_rescaledHeatKernel [InnerProductSpace ℝ E] :
+    ContDiff ℝ ∞ (rescaledHeatKernel (E := E)) :=
   Real.contDiff_exp.comp ((contDiff_norm_sq ℝ).neg.div_const 2)
 
 /-- **`ρ̃` along a moving point**: `d/ds ρ̃(γ s) = -ρ̃(γ) ⟪γ, γ'⟫`. -/
-theorem hasDerivAt_rescaledHeatKernel_curve {γ : ℝ → E} {γ' : E} {t : ℝ}
-    (hγ : HasDerivAt γ γ' t) :
+theorem hasDerivAt_rescaledHeatKernel_curve [InnerProductSpace ℝ E]
+    {γ : ℝ → E} {γ' : E} {t : ℝ} (hγ : HasDerivAt γ γ' t) :
     HasDerivAt (fun s ↦ rescaledHeatKernel (γ s))
       (-rescaledHeatKernel (γ t) * ⟪γ t, γ'⟫_ℝ) t := by
   have h := ((hγ.norm_sq).neg.div_const 2).exp
