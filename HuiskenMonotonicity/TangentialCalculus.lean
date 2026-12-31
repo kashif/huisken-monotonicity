@@ -58,7 +58,7 @@ namespace HuiskenMonotonicity
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+variable {Idx : Type*}
 
 /-! ## Frame quantities -/
 
@@ -66,7 +66,6 @@ variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 noncomputable def frameTangent (F : E₁ → E) (b : Idx → E₁) (x : E₁) (i : Idx) : E :=
   fderiv ℝ F x (b i)
 
-omit [Fintype Idx] [DecidableEq Idx] in
 @[simp]
 lemma frameTangent_apply (F : E₁ → E) (b : Idx → E₁) (x : E₁) (i : Idx) :
     frameTangent F b x i = fderiv ℝ F x (b i) :=
@@ -76,16 +75,18 @@ lemma frameTangent_apply (F : E₁ → E) (b : Idx → E₁) (x : E₁) (i : Idx
 noncomputable def frameGram (F : E₁ → E) (b : Idx → E₁) (x : E₁) (i j : Idx) : ℝ :=
   ⟪frameTangent F b x i, frameTangent F b x j⟫_ℝ
 
-omit [Fintype Idx] [DecidableEq Idx] in
 lemma frameGram_symm (F : E₁ → E) (b : Idx → E₁) (x : E₁) (i j : Idx) :
     frameGram F b x i j = frameGram F b x j i :=
   real_inner_comm _ _
+
+variable [Fintype Idx]
 
 /-- `gInv` is a matrix of inverse-metric components for the frame `b` at `x`.
 
 Packaged by the relation it satisfies rather than by a matrix inverse, so that it transfers
 to any frame. -/
-def IsFrameInverse (F : E₁ → E) (b : Idx → E₁) (x : E₁) (gInv : Idx → Idx → ℝ) : Prop :=
+def IsFrameInverse [DecidableEq Idx] (F : E₁ → E) (b : Idx → E₁) (x : E₁)
+    (gInv : Idx → Idx → ℝ) : Prop :=
   ∀ i j : Idx, ∑ k, gInv i k * frameGram F b x k j = if i = j then 1 else 0
 
 /-! ## Divergence, mean curvature, tangential norm -/
@@ -117,7 +118,6 @@ noncomputable def tangentialNormSq
 
 /-! ## The normal divergence identity -/
 
-omit [DecidableEq Idx] in
 /-- **The normal divergence identity**, the normal half of the divergence theorem.
 
 For a field `ξ` normal along `F`,
@@ -150,7 +150,7 @@ This is where the bare `n` in Huisken's first-variation integrand comes from, th
 Beltrami's formula `Δ(|F|²/2) = n + ⟪F, Hvec⟫`.
 
 The proof is that the contraction `g^{ij} g_ij` is the trace of the identity. -/
-theorem tangentialDivergence_self
+theorem tangentialDivergence_self [DecidableEq Idx]
     (F : E₁ → E) (b : Idx → E₁) {gInv : Idx → Idx → ℝ} {x : E₁}
     (hinv : IsFrameInverse F b x gInv) :
     tangentialDivergence F F b gInv x = (Fintype.card Idx : ℝ) := by
@@ -195,19 +195,16 @@ noncomputable def meanCurvatureNormal
 /-! The frame quantities see `F` only through its derivative, so they are unchanged by
 translating `F`. -/
 
-omit [DecidableEq Idx] in
 theorem tangentialPart_congr {F G : E₁ → E} (h : fderiv ℝ F = fderiv ℝ G) :
     (tangentialPart F : (Idx → E₁) → (Idx → Idx → ℝ) → E₁ → E → E) = tangentialPart G := by
   funext b gInv x v
   simp only [tangentialPart, frameTangent, h]
 
-omit [DecidableEq Idx] in
 theorem normalPart_congr {F G : E₁ → E} (h : fderiv ℝ F = fderiv ℝ G) :
     (normalPart F : (Idx → E₁) → (Idx → Idx → ℝ) → E₁ → E → E) = normalPart G := by
   funext b gInv x v
   simp only [normalPart, tangentialPart_congr h]
 
-omit [DecidableEq Idx] in
 theorem meanCurvatureNormal_congr {F G : E₁ → E} (h : fderiv ℝ F = fderiv ℝ G) :
     (meanCurvatureNormal F : (Idx → E₁) → (Idx → Idx → ℝ) → E₁ → E) =
       meanCurvatureNormal G := by
@@ -219,7 +216,6 @@ theorem meanCurvatureNormal_congr {F G : E₁ → E} (h : fderiv ℝ F = fderiv 
 tangential and normal projections are unchanged, and the mean curvature vector scales by
 `c⁻¹`. -/
 
-omit [DecidableEq Idx] in
 theorem tangentialPart_smul_vec (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁)
     (a : ℝ) (v : E) :
     tangentialPart F b gInv x (a • v) = a • tangentialPart F b gInv x v := by
@@ -227,13 +223,11 @@ theorem tangentialPart_smul_vec (F : E₁ → E) (b : Idx → E₁) (gInv : Idx 
   refine Finset.sum_congr rfl fun k _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
   ring_nf
 
-omit [DecidableEq Idx] in
 theorem normalPart_smul_vec (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁)
     (a : ℝ) (v : E) :
     normalPart F b gInv x (a • v) = a • normalPart F b gInv x v := by
   rw [normalPart, normalPart, tangentialPart_smul_vec, smul_sub]
 
-omit [DecidableEq Idx] in
 theorem tangentialPart_dilate (F : E₁ → E) {c : ℝ} (hc : c ≠ 0) (b : Idx → E₁)
     (gInv : Idx → Idx → ℝ) (x : E₁) (v : E) :
     tangentialPart (c • F) b (fun i j ↦ (c ^ 2)⁻¹ * gInv i j) x v =
@@ -244,7 +238,6 @@ theorem tangentialPart_dilate (F : E₁ → E) {c : ℝ} (hc : c ≠ 0) (b : Idx
   congr 1
   field_simp
 
-omit [DecidableEq Idx] in
 theorem meanCurvatureNormal_dilate (F : E₁ → E) {c : ℝ} (hc : c ≠ 0) (b : Idx → E₁)
     (gInv : Idx → Idx → ℝ) (x : E₁) :
     meanCurvatureNormal (c • F) b (fun i j ↦ (c ^ 2)⁻¹ * gInv i j) x =
@@ -260,7 +253,7 @@ theorem meanCurvatureNormal_dilate (F : E₁ → E) {c : ℝ} (hc : c ≠ 0) (b 
     ← smul_sub, meanCurvatureNormal, normalPart]
 
 /-- The tangential part pairs with each frame vector as the vector itself does. -/
-theorem inner_tangentialPart_frameTangent
+theorem inner_tangentialPart_frameTangent [DecidableEq Idx]
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i)
     (v : E) (j : Idx) :
@@ -278,7 +271,7 @@ theorem inner_tangentialPart_frameTangent
   simp only [hinv _ j, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- The normal part is orthogonal to every frame vector. -/
-theorem inner_normalPart_frameTangent
+theorem inner_normalPart_frameTangent [DecidableEq Idx]
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i)
     (v : E) (j : Idx) :
@@ -287,7 +280,7 @@ theorem inner_normalPart_frameTangent
 
 /-- For a spanning frame, the normal part is orthogonal to every tangent vector `dF_x(w)`:
 `w ↦ ⟪v^⊥, dF_x w⟫` is linear and vanishes on the frame. -/
-theorem inner_normalPart_fderiv
+theorem inner_normalPart_fderiv [DecidableEq Idx]
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hb : Submodule.span ℝ (Set.range b) = ⊤)
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i)
@@ -310,13 +303,11 @@ noncomputable def normalPartₗ (F : E₁ → E) (b : Idx → E₁) (gInv : Idx 
     abel
   map_smul' a v := normalPart_smul_vec F b gInv x a v
 
-omit [DecidableEq Idx] in
 @[simp]
 theorem normalPartₗ_apply (F : E₁ → E) (b : Idx → E₁) (gInv : Idx → Idx → ℝ) (x : E₁) (v : E) :
     normalPartₗ F b gInv x v = normalPart F b gInv x v :=
   rfl
 
-omit [DecidableEq Idx] in
 /-- A vector orthogonal to every frame vector is its own normal part. -/
 theorem normalPart_eq_self {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁} {v : E}
     (hv : ∀ k, ⟪v, frameTangent F b x k⟫_ℝ = 0) :
@@ -325,7 +316,8 @@ theorem normalPart_eq_self {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → I
     sub_zero]
 
 /-- For a spanning frame, the normal part kills tangent vectors `dF_x(w)`. -/
-theorem normalPart_fderiv_eq_zero {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
+theorem normalPart_fderiv_eq_zero [DecidableEq Idx] {F : E₁ → E} {b : Idx → E₁}
+    {gInv : Idx → Idx → ℝ} {x : E₁}
     (hb : Submodule.span ℝ (Set.range b) = ⊤)
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i) (w : E₁) :
     normalPart F b gInv x (fderiv ℝ F x w) = 0 := by
@@ -340,7 +332,7 @@ theorem normalPart_fderiv_eq_zero {F : E₁ → E} {b : Idx → E₁} {gInv : Id
   exact inner_self_eq_zero.mp h0
 
 /-- The normal part is orthogonal to the tangential part of any vector. -/
-theorem inner_normalPart_tangentialPart
+theorem inner_normalPart_tangentialPart [DecidableEq Idx]
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i)
     (v w : E) :
@@ -348,7 +340,6 @@ theorem inner_normalPart_tangentialPart
   simp only [tangentialPart, inner_sum, real_inner_smul_right,
     inner_normalPart_frameTangent hinv hsymm, mul_zero, Finset.sum_const_zero]
 
-omit [DecidableEq Idx] in
 /-- The squared tangential norm is the squared length of the tangential part. -/
 theorem inner_tangentialPart_self
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
@@ -362,7 +353,7 @@ theorem inner_tangentialPart_self
 
 /-- Pairing with the mean curvature vector sees only the normal part of the other vector, and
 on a normal vector it agrees with pairing against the plain trace. -/
-theorem inner_meanCurvatureNormal_eq
+theorem inner_meanCurvatureNormal_eq [DecidableEq Idx]
     {F : E₁ → E} {b : Idx → E₁} {gInv : Idx → Idx → ℝ} {x : E₁}
     (hinv : IsFrameInverse F b x gInv) (hsymm : ∀ i j, gInv i j = gInv j i) (v : E) :
     ⟪v, meanCurvatureNormal F b gInv x⟫_ℝ =
@@ -391,7 +382,6 @@ divergence theorem for a submanifold: `F = Fᵀ + F^⊥`, with `div F = n` and, 
 The inverse metric is allowed to vary with the point, as it does in a chart; it must be an
 inverse metric near the point and have differentiable entries there. -/
 
-omit [DecidableEq Idx] in
 /-- The tangential divergence is additive in the field. -/
 theorem tangentialDivergence_sub (F : E₁ → E) {ξ₁ ξ₂ : E₁ → E} (b : Idx → E₁)
     (gInv : Idx → Idx → ℝ) {x : E₁} (h₁ : DifferentiableAt ℝ ξ₁ x)
@@ -401,7 +391,6 @@ theorem tangentialDivergence_sub (F : E₁ → E) {ξ₁ ξ₂ : E₁ → E} (b 
   simp only [tangentialDivergence, fderiv_fun_sub h₁ h₂, sub_apply,
     inner_sub_left, mul_sub, Finset.sum_sub_distrib]
 
-omit [DecidableEq Idx] in
 /-- The tangential part of a differentiable field is differentiable, when the inverse metric
 is. -/
 theorem differentiableAt_tangentialPart {F : E₁ → E} {x : E₁} (hF : ContDiffAt ℝ 2 F x)
@@ -417,7 +406,7 @@ theorem differentiableAt_tangentialPart {F : E₁ → E} {x : E₁} (hF : ContDi
 
 /-- **Beltrami's formula for `|F|²/2`.** The tangential divergence of the tangential part of
 the position vector is `n + ⟪F, Hvec⟫`. -/
-theorem tangentialDivergence_tangentialPart_position {F : E₁ → E} {x : E₁}
+theorem tangentialDivergence_tangentialPart_position [DecidableEq Idx] {F : E₁ → E} {x : E₁}
     (hF : ContDiffAt ℝ 2 F x) (b : Idx → E₁) (hb : Submodule.span ℝ (Set.range b) = ⊤)
     (gInv : E₁ → Idx → Idx → ℝ)
     (hinv : ∀ᶠ y in nhds x, IsFrameInverse F b y (gInv y))
