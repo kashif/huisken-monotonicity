@@ -644,11 +644,7 @@ theorem fderiv_backwardHeatKernel
     ((contDiff_backwardHeatKernel m t₀ hτ).differentiable (by norm_num) x).hasFDerivAt
   have hline : HasDerivAt (fun s : ℝ ↦ x + s • v) v 0 := by
     simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add x
-  have hbase : x + (0 : ℝ) • v = x := by simp
-  have hdiff' : HasFDerivAt (fun y : E ↦ backwardHeatKernel m t₀ t y)
-      (fderiv ℝ (fun y : E ↦ backwardHeatKernel m t₀ t y) x) (x + (0 : ℝ) • v) := by
-    rw [hbase]; exact hdiff
-  have hcomp := hdiff'.comp_hasDerivAt 0 hline
+  have hcomp := hdiff.comp_hasDerivAt_of_eq (x := (0:ℝ)) hline (by simp)
   exact hcomp.unique (hasDerivAt_backwardHeatKernel_dir m t₀ hτ x v)
 
 end Gradient
