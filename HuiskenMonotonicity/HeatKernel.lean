@@ -204,10 +204,7 @@ theorem hasDerivAt_backwardHeatKernel_dir {t : ℝ} (hτ : t < t₀) (x v : E) :
       have := hp.const_mul (-‖v‖ ^ 2 / (4 * (t₀ - t)))
       simpa using this
     convert (h_const.add h_lin).add h_quad using 1
-    all_goals
-      try rfl
-      try simp only [Pi.add_apply]
-      try ring
+    ring
   -- Step 2: compose with exp.
   have h_exp :
       HasDerivAt (fun s : ℝ ↦ Real.exp (-‖x + s • v‖ ^ 2 / (4 * (t₀ - t))))

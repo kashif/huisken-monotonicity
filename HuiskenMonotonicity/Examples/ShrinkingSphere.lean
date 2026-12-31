@@ -43,7 +43,7 @@ variable {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E₁ H}
 variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-- **The mean curvature vector of a sphere.** If `|f| = R ≠ 0` everywhere and the normal
 space at each point is spanned by the position vector, then `Hvec = -(n / R²) f`. -/
