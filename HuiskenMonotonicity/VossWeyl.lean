@@ -54,8 +54,6 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional �
 
 namespace SmoothImmersion
 
-variable [T2Space M]
-
 /-- On the chart target, the library's inverse chart Gram matrix is an inverse metric for the
 model basis in the sense of `IsFrameInverse`. -/
 theorem isFrameInverse_chartInvGramOnE [I.Boundaryless] (f : SmoothImmersion I M E) (α : M)
