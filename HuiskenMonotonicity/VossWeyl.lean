@@ -36,9 +36,13 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open Manifold DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
-  DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
+open Manifold DifferentialGeometry
+  DifferentialGeometry.Geometry.Operator
   DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Analysis.Integration.Measure.Chart
+  (chartDensityOnE chartDensityOnE_contDiffOn chartDensity_pos)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis partialDeriv)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramOnE)
 
 universe u v w
 
