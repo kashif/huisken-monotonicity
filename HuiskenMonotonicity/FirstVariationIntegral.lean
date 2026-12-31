@@ -8,6 +8,7 @@ import HuiskenMonotonicity.VossWeyl
 import HuiskenMonotonicity.HeatKernel
 import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
 import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 /-!
 # The first variation of Huisken's integral, on the manifold
@@ -39,9 +40,17 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
-  DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
-  DifferentialGeometry.Integral.DivergenceTheorem
+open MeasureTheory Manifold DifferentialGeometry
+  DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global
+  (integral_tangentSectionAction_eq_neg_integral_smul_divergence)
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local (divergence_g_contMDiff)
+open DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula (divergenceG)
+open DifferentialGeometry.Analysis.Integration.Measure.Chart (chartDensity chartDensityOnE)
+open DifferentialGeometry.Analysis.Integration.Measure.Riemannian
+  (riemannianVolumeMeasure riemannianVolumeMeasure_isFiniteMeasureOnCompacts)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis partialDeriv)
+open DifferentialGeometry.Geometry.Operator.DirectionalDerivative (tangentSectionAction)
 
 universe u v w
 
@@ -227,7 +236,7 @@ theorem laplacian_halfSqNorm [I.Boundaryless] (f : SmoothImmersion I M E) (x : M
         (f.chartRep x z) := by
     filter_upwards [hopen.mem_nhds hy] with z hz
     exact f.tangentField_gradChartCoeffOnE_halfSqNorm x hz
-  refine (voss_weyl_laplacian_formula_pointwise (I := I) f.inducedMetric x
+  refine (voss_weyl_laplacian_formula_of_closed (I := I) f.inducedMetric x
       f.halfSqNorm.contMDiff (mem_chart_source H x)).trans ?_
   have hvw := f.vossWeyl_eq_tangentialDivergence x hy hZ
   have hbel := f.tangentialDivergence_tangentialPart_chartRep x hy
