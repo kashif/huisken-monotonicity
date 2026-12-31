@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.IntervalFlow
+public import HuiskenMonotonicity.IntervalFlow
 
 /-!
 # Rescaling a mean curvature flow
@@ -24,6 +25,8 @@ The geometric input is the scaling of the mean curvature vector, `H(cF) = c⁻¹
 (`SmoothImmersion.meanCurvature_dilate`): the metric scales by `c²`, its inverse by `c⁻²`,
 the second derivative by `c`, and the normal projection does not change.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 
