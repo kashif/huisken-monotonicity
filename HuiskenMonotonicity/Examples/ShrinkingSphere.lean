@@ -3,9 +3,10 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.IntervalFlow
-import Mathlib.Geometry.Manifold.Instances.Sphere
+public import HuiskenMonotonicity.IntervalFlow
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 /-!
 # The shrinking sphere
@@ -21,6 +22,8 @@ the position vector vanishes, so Beltrami's formula `div_M Fᵀ = n + ⟪F, Hvec
 `⟪F, Hvec⟫ = -n`; and `Hvec`, being normal, is a multiple of `F`. Hence
 `Hvec = -(n / R²) F` (`SmoothImmersion.meanCurvature_eq_of_norm_eq`).
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 
