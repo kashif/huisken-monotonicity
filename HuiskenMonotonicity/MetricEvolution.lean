@@ -39,11 +39,10 @@ namespace HuiskenMonotonicity
 
 variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+variable {Idx : Type*}
 
 /-! ## The evolution equation -/
 
-omit [Fintype Idx] [DecidableEq Idx] in
 /-- Time derivative of the induced Gram matrix for a family with velocity `V`.
 
 `hcomm` is the exchange of the spatial and time derivatives; see
@@ -63,12 +62,12 @@ The trace of the metric evolution is twice the tangential divergence of the velo
 pointwise form of the first variation of area `∂_t dμ = div_M V dμ`. For mean curvature flow
 `V = Hvec` is normal and `div_M Hvec = -‖Hvec‖²`, giving `∂_t dμ = -H² dμ`; for the rescaled
 flow `V = Hvec + F` and `div_M F = n` give `∂_s dμ = (n - H²) dμ`. -/
-omit [DecidableEq Idx] in
+
 /-- The trace of the metric evolution, for an arbitrary velocity, is twice the tangential
 divergence of the velocity.
 
 Symmetry of `gInv` is needed and is available for any genuine inverse metric. -/
-theorem trace_frameGram_deriv_eq_two_mul_tangentialDivergence
+theorem trace_frameGram_deriv_eq_two_mul_tangentialDivergence [Fintype Idx]
     {F V : E₁ → E} (b : Idx → E₁) (gInv : Idx → Idx → ℝ) {x : E₁}
     (hsymm : ∀ i j : Idx, gInv i j = gInv j i) :
     ∑ i, ∑ j, gInv i j *
