@@ -3,9 +3,10 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import Mathlib.Geometry.Manifold.Immersion
-import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.Immersion
+public import Mathlib.Analysis.InnerProductSpace.Basic
 
 /-!
 # Smooth immersions and smooth families of immersions
@@ -21,6 +22,8 @@ in the sense of the transport formula, whose regularity hypothesis is global in 
 the induced metric is defined from the immersion condition, so a metric family on all of `ℝ`
 needs the immersion condition on all of `ℝ`; that is `mfderiv_injective` below.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 
