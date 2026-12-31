@@ -3,12 +3,13 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.VossWeyl
-import HuiskenMonotonicity.HeatKernel
-import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
-import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
+public import HuiskenMonotonicity.VossWeyl
+public import HuiskenMonotonicity.HeatKernel
+public import DifferentialGeometry.Geometry.Operator.Laplacian.VossWeylFormula
+public import DifferentialGeometry.Geometry.Operator.Gradient.Coordinates
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
 
 /-!
 # The first variation of Huisken's integral, on the manifold
@@ -33,6 +34,8 @@ and assembled into the first variation identity
 Both are read in the chart at the point, where the tangential calculus of
 `TangentialCalculus.lean` applies to the chart representation of `F`.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff RealInnerProductSpace InnerProductSpace
 
