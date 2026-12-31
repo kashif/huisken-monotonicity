@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.MeanCurvatureFlow
+public import HuiskenMonotonicity.MeanCurvatureFlow
 
 /-!
 # The rescaled monotonicity formula
@@ -28,6 +29,8 @@ analogous to the proof of Theorem 3.1." It is followed here.
 * `ρ̃` is the backward heat kernel at `τ = 1/2`, up to a constant, so the first variation
   identity and Huisken's pointwise identity of Theorem 3.1 apply at `τ = 1/2`.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology RealInnerProductSpace InnerProductSpace
 
