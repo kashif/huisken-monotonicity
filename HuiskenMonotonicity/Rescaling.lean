@@ -193,8 +193,6 @@ theorem slice_rescale (G : ImmersionFlowOn I M E (Ioo a T)) (haT : a < T) {s : �
       (G.slice _ (rescaledTime_mem haT hs)).dilate (rescalingFactor_pos s).ne' :=
   SmoothImmersion.ext fun _ ↦ rfl
 
-variable [T2Space M]
-
 /-- **The rescaled flow satisfies Huisken's equation (4)**, `∂_s F̃ = H̃ + F̃`. -/
 theorem IsMeanCurvatureFlow.rescale {G : ImmersionFlowOn I M E (Ioo a T)}
     (hmcf : G.IsMeanCurvatureFlow) (haT : a < T) :
@@ -223,7 +221,7 @@ theorem IsMeanCurvatureFlow.rescale {G : ImmersionFlowOn I M E (Ioo a T)}
   field_simp
   rw [h2]
 
-variable [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M]
+variable [T2Space M] [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M]
 
 /-- **Huisken's monotonicity under rescaling.** For a mean curvature flow of a closed manifold
 on `(a, T)`, the rescaled surfaces satisfy Corollary 3.2, so `s ↦ ∫_M ρ̃(F̃) dμ̃_s` is
