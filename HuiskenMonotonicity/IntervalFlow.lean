@@ -3,11 +3,12 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.Translation
-import HuiskenMonotonicity.RescaledFlow
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import HuiskenMonotonicity.Translation
+public import HuiskenMonotonicity.RescaledFlow
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-!
 # Flows on an open set of times, and monotonicity
@@ -29,6 +30,8 @@ The formulas at `t` depend only on the flow near `t`. A smooth reparametrisation
 agreeing with it near `t` (`ImmersionFlowOn.extendAt`), to which the global-in-time results
 apply.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
