@@ -126,7 +126,7 @@ def slice (G : ImmersionFlowOn I M E J) (t : ℝ) (ht : t ∈ J) : SmoothImmersi
     G.mfderiv_injective t ht⟩
 
 /-- `G` moves by mean curvature: `∂_t G = Hvec` at every point and every time of `J`. -/
-def IsMeanCurvatureFlow [T2Space M] (G : ImmersionFlowOn I M E J) : Prop :=
+def IsMeanCurvatureFlow (G : ImmersionFlowOn I M E J) : Prop :=
   ∀ t (ht : t ∈ J) p, HasDerivAt (fun s ↦ G p s) ((G.slice t ht).meanCurvature p) t
 
 open Classical in
@@ -179,8 +179,6 @@ theorem hasDerivAt_extendAt (G : ImmersionFlowOn I M E J) {t : ℝ} (ht : t ∈ 
 
 section
 
-variable [T2Space M]
-
 /-- A mean curvature flow on `J` extends to a family moving by mean curvature at `t`. -/
 theorem IsMeanCurvatureFlow.extendAt {G : ImmersionFlowOn I M E J}
     (hmcf : G.IsMeanCurvatureFlow) {t : ℝ} (ht : t ∈ J) :
@@ -188,7 +186,7 @@ theorem IsMeanCurvatureFlow.extendAt {G : ImmersionFlowOn I M E J}
   rw [G.slice_extendAt ht]
   exact G.hasDerivAt_extendAt ht (hmcf t ht p)
 
-variable [SigmaCompactSpace M]
+variable [T2Space M] [SigmaCompactSpace M]
 
 /-- Near `t`, the surface measures of the extension are those of `G`. -/
 theorem eventually_surfaceMeasure_extendAt (G : ImmersionFlowOn I M E J) {t : ℝ}
