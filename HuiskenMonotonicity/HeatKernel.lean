@@ -618,7 +618,7 @@ theorem contDiffOn_backwardHeatKernel_prod
 
 /-- The set on which the kernel is jointly smooth is open. -/
 theorem isOpen_lt_fst_backwardHeatKernel
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (t₀ : ℝ) :
+    {V : Type*} [NormedAddCommGroup V] (t₀ : ℝ) :
     IsOpen {p : ℝ × V | p.1 < t₀} :=
   isOpen_lt continuous_fst continuous_const
 
