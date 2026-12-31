@@ -165,7 +165,7 @@ local instance instBorelSpaceMeanCurvatureFlow : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothImmersion
 
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-! ## Normality of the mean curvature vector in every chart -/
 
@@ -185,7 +185,7 @@ theorem inner_meanCurvature_mvfderiv (f : SmoothImmersion I M E) (p : M)
 
 /-- The mean curvature vector at a point is orthogonal to the tangent vectors of the chart
 representation in *any* chart containing it. -/
-theorem inner_meanCurvature_fderiv_chartRep (f : SmoothImmersion I M E)
+theorem inner_meanCurvature_fderiv_chartRep [T2Space M] (f : SmoothImmersion I M E)
     (α : M) {z : E₁} (hz : z ∈ (extChartAt I α).target) (v : E₁) :
     ⟪f.meanCurvature ((extChartAt I α).symm z), fderiv ℝ (f.chartRep α) z v⟫_ℝ = 0 := by
   set x := (extChartAt I α).symm z
@@ -207,11 +207,10 @@ end SmoothImmersion
 
 namespace SmoothImmersionFamily
 
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-! ## The velocity of a family, read in a chart -/
 
-omit [T2Space M] in
 /-- The time velocity of the space-time chart representation is differentiable on the chart
 target. -/
 theorem differentiableAt_timeVelocity_spaceTimeChartRep (F : SmoothImmersionFamily I M E)
@@ -226,7 +225,6 @@ theorem differentiableAt_timeVelocity_spaceTimeChartRep (F : SmoothImmersionFami
   exact (h1.comp z ((differentiableAt_const t).prodMk differentiableAt_id)).clm_apply
     (differentiableAt_const _)
 
-omit [T2Space M] in
 /-- If `∂_t F(p, t) = v`, then the time velocity of the chart representation at the chart
 point of `p` is `v`. -/
 theorem timeVelocity_spaceTimeChartRep_eq (F : SmoothImmersionFamily I M E) {t : ℝ} (α : M)
@@ -242,7 +240,6 @@ theorem timeVelocity_spaceTimeChartRep_eq (F : SmoothImmersionFamily I M E) {t :
     hd.hasFDerivAt.comp_hasDerivAt t ((hasDerivAt_id' t).prodMk (hasDerivAt_const t z))
   exact hc.unique hv
 
-omit [T2Space M] in
 /-- The time derivative of a smooth family is continuous in space. -/
 theorem continuous_of_hasDerivAt (F : SmoothImmersionFamily I M E) {t : ℝ} {V : M → E}
     (hV : ∀ p, HasDerivAt (fun s ↦ F p s) (V p) t) : Continuous V := by
@@ -316,7 +313,7 @@ end SmoothImmersionFamily
 
 namespace SmoothImmersion
 
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-- The mean curvature vector paired with the trace of the second derivative is `‖Hvec‖²`:
 `Hvec` is the normal part of that trace. -/
@@ -339,7 +336,7 @@ theorem inner_meanCurvature_meanCurvatureVectorFrame (f : SmoothImmersion I M E)
 /-- **`div_M Hvec = -‖Hvec‖²`.** For a field `ξ` on the chart that is the mean curvature vector
 near the point, its tangential divergence is `-‖Hvec‖²`: `Hvec` is normal, and the divergence
 of a normal field is `-⟪ξ, Hvec⟫`. -/
-theorem tangentialDivergence_eq_neg_norm_sq_meanCurvature (f : SmoothImmersion I M E)
+theorem tangentialDivergence_eq_neg_norm_sq_meanCurvature [T2Space M] (f : SmoothImmersion I M E)
     (x : M) {ξ : E₁ → E} (hξ : DifferentiableAt ℝ ξ (extChartAt I x x))
     (heq : ∀ᶠ z in 𝓝 (extChartAt I x x), ξ z = f.meanCurvature ((extChartAt I x).symm z)) :
     tangentialDivergence (f.chartRep x) ξ (chartModelBasis E₁)
@@ -357,7 +354,7 @@ end SmoothImmersion
 
 namespace SmoothImmersionFamily
 
-variable [T2Space M] [I.Boundaryless]
+variable [I.Boundaryless]
 
 /-! ## Mean curvature flow at a time -/
 
@@ -374,7 +371,7 @@ theorem continuous_meanCurvature (F : SmoothImmersionFamily I M E) {t : ℝ}
 
 /-- **The volume element under mean curvature flow** (Huisken's `∂_t μ_t = -H² μ_t`, from [7,
 Corollary 3.6] in his paper): `tr(g⁻¹ ∂_t g) = 2 div_M Hvec = -2 ‖Hvec‖²`. -/
-theorem traceTimeDerivMetric_of_isMeanCurvatureFlowAt (F : SmoothImmersionFamily I M E)
+theorem traceTimeDerivMetric_of_isMeanCurvatureFlowAt [T2Space M] (F : SmoothImmersionFamily I M E)
     {t : ℝ} (hmcf : F.IsMeanCurvatureFlowAt t) (x : M) :
     traceTimeDerivMetric (I := I) F.inducedMetricFamily t x =
       -2 * ‖(F.slice t).meanCurvature x‖ ^ 2 := by
