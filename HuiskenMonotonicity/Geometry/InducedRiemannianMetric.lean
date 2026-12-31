@@ -83,9 +83,9 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional �
 
 /-- The Borel σ-algebra, matching the local instance under which
 `DifferentialGeometry.Analysis.Integration.Measure.Riemannian.riemannianVolumeMeasure` is stated. -/
-local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceInducedRiemannianMetric : MeasurableSpace M := borel M
 
-local instance : BorelSpace M := ⟨rfl⟩
+local instance instBorelSpaceInducedRiemannianMetric : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothImmersion
 
