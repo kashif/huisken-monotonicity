@@ -3,10 +3,11 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.Geometry.InducedRiemannianMetric
-import HuiskenMonotonicity.HeatKernel
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import HuiskenMonotonicity.Geometry.InducedRiemannianMetric
+public import HuiskenMonotonicity.HeatKernel
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
 # The transport formula for a moving surface measure
@@ -30,6 +31,8 @@ strictly before `t₀`, multiplied into the kernel. Away from the support the pr
 identically zero, and on `{s < t₀}` it is a product of smooth functions, so the two
 descriptions glue to something globally smooth.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 open Metric
