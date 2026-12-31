@@ -54,9 +54,9 @@ variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional �
 
 /-- The Borel σ-algebra, matching the local instance under which the library states
 `riemannianVolumeMeasure`. -/
-local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceTransportFormula : MeasurableSpace M := borel M
 
-local instance : BorelSpace M := ⟨rfl⟩
+local instance instBorelSpaceTransportFormula : BorelSpace M := ⟨rfl⟩
 
 /-! ## The time cutoff -/
 
