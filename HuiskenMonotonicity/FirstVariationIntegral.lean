@@ -58,13 +58,11 @@ variable {E₁ : Type u} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
 variable {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E₁ H}
 variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 
 section Kernel
 
-variable {Idx : Type*} [Fintype Idx]
+variable {Idx : Type*}
 
-omit [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E] [Fintype Idx] in
 /-- The kernel pulled back along `F`, differentiated in a coordinate direction. -/
 theorem fderiv_backwardHeatKernel_comp
     (m : ℕ) (t₀ : ℝ) {t : ℝ} (hτ : t < t₀)
@@ -83,6 +81,8 @@ theorem fderiv_backwardHeatKernel_comp
 
 end Kernel
 
+variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
+
 /-- The Borel σ-algebra, matching the one under which the library's Riemannian volume measure,
 and hence `surfaceMeasure`, is stated. -/
 local instance instMeasurableSpaceFirstVariation : MeasurableSpace M := borel M
@@ -90,8 +90,6 @@ local instance instMeasurableSpaceFirstVariation : MeasurableSpace M := borel M
 local instance instBorelSpaceFirstVariation : BorelSpace M := ⟨rfl⟩
 
 namespace SmoothImmersion
-
-variable [T2Space M]
 
 /-! ## Mean curvature and tangential norm on the parameter manifold
 
@@ -123,9 +121,6 @@ def normalPosition (f : SmoothImmersion I M E) (p : M) : E :=
 
 section Orthogonality
 
-variable [I.Boundaryless]
-
-omit [I.Boundaryless] in
 /-- The position vector minus its normal part is its tangential part. -/
 theorem sub_normalPosition (f : SmoothImmersion I M E) (p : M) :
     f p - f.normalPosition p =
@@ -133,6 +128,8 @@ theorem sub_normalPosition (f : SmoothImmersion I M E) (p : M) :
         (fun k l ↦ chartInvGramOnE f.inducedMetric p k l (extChartAt I p p))
         (extChartAt I p p) (f p) := by
   simp [normalPosition, normalComponent, normalPart]
+
+variable [I.Boundaryless]
 
 /-- `F = Fᵀ + F^⊥` is an orthogonal splitting. -/
 theorem inner_sub_normalPosition (f : SmoothImmersion I M E) (p : M) :
@@ -169,7 +166,6 @@ def halfSqNorm (f : SmoothImmersion I M E) : C^∞⟮I, M; ℝ⟯ :=
   ⟨fun p ↦ ‖f p‖ ^ 2 / 2,
     ((contDiff_norm_sq ℝ).div_const 2).comp_contMDiff f.contMDiff⟩
 
-omit [T2Space M] in
 /-- In a chart, the coordinate derivatives of `|F|²/2` are `⟪F, ∂_l F⟫`. -/
 theorem partialDeriv_scalarOnE_halfSqNorm [I.Boundaryless] (f : SmoothImmersion I M E) (α : M)
     {z : E₁} (hz : z ∈ (extChartAt I α).target)
@@ -202,7 +198,7 @@ to `u = |F|²/2` is
 
 with the mean curvature vector read in the chart at the point. This is the identity
 `Δ_M |F|² = 2n + 2⟪F, Hvec⟫` behind the first variation of Huisken's integral. -/
-theorem laplacian_halfSqNorm [I.Boundaryless] (f : SmoothImmersion I M E) (x : M) :
+theorem laplacian_halfSqNorm [T2Space M] [I.Boundaryless] (f : SmoothImmersion I M E) (x : M) :
     ΔG f.inducedMetric f.halfSqNorm x =
       (Module.finrank ℝ E₁ : ℝ) + ⟪f x, f.meanCurvature x⟫_ℝ := by
   unfold meanCurvature
@@ -292,7 +288,7 @@ theorem tangentSectionAction_gradG_halfSqNorm_backwardHeatKernel [I.Boundaryless
 /-! ## The first variation identity -/
 
 /-- The first-variation integrand is `X(ρ) + ρ div X` for `X = ∇(|F|²/2)`. -/
-theorem firstVariation_integrand_eq [I.Boundaryless] (f : SmoothImmersion I M E)
+theorem firstVariation_integrand_eq [T2Space M] [I.Boundaryless] (f : SmoothImmersion I M E)
     (m : ℕ) (t₀ : ℝ) {t : ℝ} (hτ : t < t₀) (p : M) :
     backwardHeatKernel m t₀ t (f p) *
         ((Module.finrank ℝ E₁ : ℝ) - f.tangentialSqNorm p / (2 * (t₀ - t)) +
@@ -307,18 +303,17 @@ theorem firstVariation_integrand_eq [I.Boundaryless] (f : SmoothImmersion I M E)
 
 section Closed
 
-variable [I.Boundaryless] [CompactSpace M] (f : SmoothImmersion I M E) (m : ℕ) (t₀ : ℝ)
-  {t : ℝ} (hτ : t < t₀)
+variable (f : SmoothImmersion I M E) (m : ℕ) (t₀ : ℝ) {t : ℝ} (hτ : t < t₀)
 
 include hτ in
-omit [T2Space M] [I.Boundaryless] [CompactSpace M] in
 /-- The kernel pulled back along a time slice is smooth. -/
 theorem contMDiff_backwardHeatKernel_comp :
     ContMDiff I 𝓘(ℝ) ∞ fun p ↦ backwardHeatKernel m t₀ t (f p) :=
   ((contDiff_backwardHeatKernel m t₀ hτ).of_le (by simp)).comp_contMDiff
     f.contMDiff
 
-omit [I.Boundaryless] in
+variable [T2Space M] [CompactSpace M]
+
 /-- On a closed manifold, every continuous function is integrable for the surface measure. -/
 theorem integrable_of_continuous {g : M → ℝ} (hg : Continuous g) :
     Integrable g f.surfaceMeasure := by
@@ -326,6 +321,8 @@ theorem integrable_of_continuous {g : M → ℝ} (hg : Continuous g) :
     riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) f.inducedMetric
   exact hg.integrable_of_hasCompactSupport
     (isCompact_univ.of_isClosed_subset (isClosed_tsupport _) (Set.subset_univ _))
+
+variable [I.Boundaryless]
 
 include hτ in
 /-- The first-variation integrand is integrable on a closed manifold. -/
