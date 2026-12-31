@@ -109,8 +109,6 @@ theorem continuous_meanCurvature_rescaled (F : SmoothImmersionFamily I M E) {s :
   exact ((F.continuous_of_hasDerivAt hmcf).sub (F.contMDiff_timeSlice s).continuous).congr
     fun p ↦ add_sub_cancel_right _ _
 
-variable [T2Space M]
-
 /-- **The volume element under the rescaled flow** (Huisken's `dμ_s/ds = (n - H²) μ_s`, proof of
 Corollary 3.2): `tr(g⁻¹ ∂_s g) = 2 div_M (Hvec + F) = 2 (n - ‖Hvec‖²)`. -/
 theorem traceTimeDerivMetric_of_isRescaledMeanCurvatureFlowAt
@@ -154,7 +152,7 @@ immersions of a closed manifold satisfies the rescaled equation `∂_s F = Hvec 
 Huisken: "The identity follows from `dμ_s/ds = (n - H²) μ_s` and a calculation analogous to
 the proof of Theorem 3.1", which is Huisken's pointwise identity and the first variation
 identity at `τ = 1/2`. -/
-theorem huisken_monotonicity_rescaled [CompactSpace M] (F : SmoothImmersionFamily I M E)
+theorem huisken_monotonicity_rescaled [T2Space M] [CompactSpace M] (F : SmoothImmersionFamily I M E)
     {s : ℝ} (hmcf : F.IsRescaledMeanCurvatureFlowAt s) :
     HasDerivAt (fun r ↦ ∫ p, rescaledHeatKernel (F p r) ∂(F.surfaceMeasure r))
       (-∫ p, rescaledHeatKernel (F p s) *
