@@ -3,10 +3,11 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.FirstVariationIntegral
-import HuiskenMonotonicity.TransportFormula
-import HuiskenMonotonicity.MetricEvolution
+public import HuiskenMonotonicity.FirstVariationIntegral
+public import HuiskenMonotonicity.TransportFormula
+public import HuiskenMonotonicity.MetricEvolution
 
 /-!
 # Huisken's monotonicity formula for a mean curvature flow
@@ -38,6 +39,8 @@ not just in the chart at the point (`inner_meanCurvature_fderiv_chartRep`); the 
 `fderiv_fixed_chart_eq_trivialization_comp_mfderiv` reduces this to normality against the
 manifold derivative.
 -/
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology RealInnerProductSpace InnerProductSpace
 
