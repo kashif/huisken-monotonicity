@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.Weingarten
+public import HuiskenMonotonicity.Weingarten
 
 /-!
 # Tangential divergence and the normal divergence identity
@@ -51,6 +52,8 @@ vector against a field normal along `F`, and a normal field annihilates `∂_k F
 `⟪ξ, g^{ij} ∂_i∂_j F⟫ = ⟪ξ, g^{ij} X_{;ij}⟫ = ⟪ξ, Hvec⟫` with no Christoffel symbols
 anywhere, which is why this layer needs no connection.
 -/
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
