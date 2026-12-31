@@ -3,9 +3,10 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 /-!
 # The Weingarten equation, orientation-free
@@ -33,6 +34,8 @@ The proof is one differentiation: `⟪ξ, D_w F⟫` vanishes identically because
 so its derivative in the direction `v` vanishes, and the product rule for the inner product
 splits that derivative into the two terms of the claim.
 -/
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
