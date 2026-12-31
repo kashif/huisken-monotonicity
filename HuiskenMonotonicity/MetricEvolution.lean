@@ -3,8 +3,9 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.TangentialCalculus
+public import HuiskenMonotonicity.TangentialCalculus
 
 /-!
 # Evolution of the induced metric
@@ -32,6 +33,8 @@ the time derivative of the `i`-th coordinate tangent vector is the `i`-th coordi
 vector of the velocity. `hasDerivAt_fderiv_spatialSlice_of_contDiffAt` below discharges it from
 joint differentiability of the space-time map, by symmetry of the second derivative.
 -/
+
+@[expose] public section
 
 open scoped InnerProductSpace
 
