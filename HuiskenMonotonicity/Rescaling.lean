@@ -68,8 +68,6 @@ def dilate (f : SmoothImmersion I M E) {c : ℝ} (hc : c ≠ 0) : SmoothImmersio
       (DFunLike.congr_fun (f.mvfderiv_const_smul c p) v).symm.trans
         (hvw.trans (DFunLike.congr_fun (f.mvfderiv_const_smul c p) w))⟩
 
-variable [T2Space M]
-
 /-- The chart Gram matrix of a dilate is `c²` times that of the immersion. -/
 theorem chartGramMatrix_dilate (f : SmoothImmersion I M E) {c : ℝ} (hc : c ≠ 0)
     (α x : M) :
@@ -192,9 +190,8 @@ theorem slice_rescale (G : ImmersionFlowOn I M E (Ioo a T)) (haT : a < T) {s : �
       (G.slice _ (rescaledTime_mem haT hs)).dilate (rescalingFactor_pos s).ne' :=
   SmoothImmersion.ext fun _ ↦ rfl
 
-variable [T2Space M] [I.Boundaryless]
+variable [T2Space M]
 
-omit [I.Boundaryless] in
 /-- **The rescaled flow satisfies Huisken's equation (4)**, `∂_s F̃ = H̃ + F̃`. -/
 theorem IsMeanCurvatureFlow.rescale {G : ImmersionFlowOn I M E (Ioo a T)}
     (hmcf : G.IsMeanCurvatureFlow) (haT : a < T) :
@@ -223,7 +220,7 @@ theorem IsMeanCurvatureFlow.rescale {G : ImmersionFlowOn I M E (Ioo a T)}
   field_simp
   rw [h2]
 
-variable [SigmaCompactSpace M] [CompactSpace M]
+variable [I.Boundaryless] [SigmaCompactSpace M] [CompactSpace M]
 
 /-- **Huisken's monotonicity under rescaling.** For a mean curvature flow of a closed manifold
 on `(a, T)`, the rescaled surfaces satisfy Corollary 3.2, so `s ↦ ∫_M ρ̃(F̃) dμ̃_s` is
