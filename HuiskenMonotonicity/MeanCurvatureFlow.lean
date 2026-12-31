@@ -45,8 +45,12 @@ noncomputable section
 
 namespace HuiskenMonotonicity
 
-open MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.Tensor.Coordinates
-  DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operator
+open MeasureTheory Manifold DifferentialGeometry
+  DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Analysis.Integration.Measure.Family
+  (traceTimeDerivMetric traceTimeDerivMetric_eq)
+open DifferentialGeometry.Analysis.Multilinear.Coordinates (chartModelBasis)
+open DifferentialGeometry.Geometry.Metric.Coordinates (chartGramMatrix)
 
 /-! ## The kernel along a curve -/
 
