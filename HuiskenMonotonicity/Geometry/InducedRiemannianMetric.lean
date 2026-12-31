@@ -70,6 +70,12 @@ variable {H : Type v} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E₁ H}
 variable {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
 variable {E : Type w} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The chart target, crossed with all times, is open. -/
+lemma SmoothImmersionFamily.isOpen_univ_prod_extChartAt_target [I.Boundaryless] (x₀ : M) :
+    IsOpen ((Set.univ : Set ℝ) ×ˢ (extChartAt I x₀).target) :=
+  isOpen_univ.prod (isOpen_extChartAt_target (I := I) x₀)
+
 variable [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [FiniteDimensional ℝ E]
 
 /-- The Borel σ-algebra, matching the local instance under which
@@ -81,8 +87,6 @@ local instance : BorelSpace M := ⟨rfl⟩
 namespace SmoothImmersion
 
 section Metric
-
-variable [T2Space M]
 
 /-- The Riemannian metric induced on `M` by a smooth immersion `f`, bundled as a
 `SmoothRiemannianMetric`.
@@ -117,13 +121,11 @@ into `frameGram` of the chart representation against the model basis. -/
 def chartRep (f : SmoothImmersion I M E) (x : M) : E₁ → E :=
   fun y ↦ f ((extChartAt I x).symm y)
 
-omit [T2Space M] in
 /-- The chart representation is smooth on the chart target. -/
 theorem contDiffOn_chartRep (f : SmoothImmersion I M E) (x₀ : M) :
     ContDiffOn ℝ ∞ (f.chartRep x₀) (extChartAt I x₀).target :=
   (f.contMDiff.comp_contMDiffOn (contMDiffOn_extChartAt_symm x₀)).contDiffOn
 
-omit [T2Space M] in
 /-- The chart representation is `C²` at points of the chart target. -/
 theorem contDiffAt_chartRep [I.Boundaryless] (f : SmoothImmersion I M E) (α : M) {y : E₁}
     (hy : y ∈ (extChartAt I α).target) : ContDiffAt ℝ 2 (f.chartRep α) y :=
@@ -184,8 +186,6 @@ namespace SmoothImmersionFamily
 
 section Metric
 
-variable [T2Space M]
-
 /-- The Riemannian metric induced on `M` by the time slice `F_t`. -/
 def inducedMetric (F : SmoothImmersionFamily I M E) (t : ℝ) : SmoothRiemannianMetric I M :=
   (F.slice t).inducedMetric
@@ -218,7 +218,6 @@ composite, and `contMDiffOn_iff_contDiffOn` to land back in Fréchet calculus. -
 def spaceTimeChartRep (F : SmoothImmersionFamily I M E) (x₀ : M) : ℝ × E₁ → E :=
   fun p ↦ F.chartRep p.1 x₀ p.2
 
-omit [T2Space M] in
 /-- The space-time chart representation is smooth on the chart target. -/
 theorem contDiffOn_spaceTimeChartRep (F : SmoothImmersionFamily I M E) (x₀ : M) :
     ContDiffOn ℝ ∞ (F.spaceTimeChartRep x₀)
@@ -266,13 +265,6 @@ theorem chartGramOnE_inducedMetricFamily [I.Boundaryless]
       frameGram (F.chartRep t x₀) (chartModelBasis E₁) y i j :=
   (F.slice t).chartGramOnE_inducedMetric x₀ i j hy
 
-omit [IsManifold I ∞ M] [FiniteDimensional ℝ E₁] [T2Space M] in
-/-- The chart target, crossed with all times, is open. -/
-lemma isOpen_univ_prod_extChartAt_target [I.Boundaryless] (x₀ : M) :
-    IsOpen ((Set.univ : Set ℝ) ×ˢ (extChartAt I x₀).target) :=
-  isOpen_univ.prod (isOpen_extChartAt_target (I := I) x₀)
-
-omit [T2Space M] in
 /-- A spatial derivative of the chart representation is a partial derivative of the
 space-time chart representation, at points of the chart target. -/
 theorem fderiv_chartRep_eq_fderiv_spaceTimeChartRep [I.Boundaryless]
@@ -383,7 +375,6 @@ theorem hasDerivAt_chartGramMatrix_chartGramDeriv [I.Boundaryless]
     (hasDerivAt_fderiv_partial_time hΦ (chartModelBasis E₁ i))
     (hasDerivAt_fderiv_partial_time hΦ (chartModelBasis E₁ j))
 
-omit [T2Space M] in
 /-- **Joint continuity of the derivative.** The third field of
 `MetricFamilyRegularAt.of_chartGramOnE`. -/
 theorem continuousOn_chartGramDeriv [I.Boundaryless]
@@ -434,15 +425,15 @@ end Metric
 
 section SurfaceMeasure
 
-variable [T2Space M] [SigmaCompactSpace M]
+variable [SigmaCompactSpace M]
 
 /-- The surface measure `dμ_t` of the time slice `F_t`. -/
-def surfaceMeasure (F : SmoothImmersionFamily I M E) (t : ℝ) : Measure M :=
+def surfaceMeasure [T2Space M] (F : SmoothImmersionFamily I M E) (t : ℝ) : Measure M :=
   (F.slice t).surfaceMeasure
 
 /-- The surface measure is the Riemannian measure family of the induced metric family. This
 is the form in which `volume_variation_formula` expects the measure. -/
-theorem surfaceMeasure_eq_riemannianMeasureFamily (F : SmoothImmersionFamily I M E) :
+theorem surfaceMeasure_eq_riemannianMeasureFamily [T2Space M] (F : SmoothImmersionFamily I M E) :
     F.surfaceMeasure =
       riemannianMeasureFamily (I := I) (M := M) (F.inducedMetricFamily) :=
   rfl
