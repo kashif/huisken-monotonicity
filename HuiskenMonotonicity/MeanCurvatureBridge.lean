@@ -3,10 +3,11 @@ Copyright (c) 2026 Kashif Rasul. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Kashif Rasul
 -/
+module
 
-import HuiskenMonotonicity.FirstVariationIntegral
-import DifferentialGeometry.Geometry.Submanifold.MeanCurvatureVector
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import HuiskenMonotonicity.FirstVariationIntegral
+public import DifferentialGeometry.Geometry.Submanifold.MeanCurvatureVector
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 
 /-!
 # The mean curvature vector is the library's
@@ -24,6 +25,8 @@ the library proves the result normal, so it is the normal part of `∂²F(u, v)`
 `dF(Γ_M(u, v))` is tangent. Both traces are taken in the chart frame against the library's
 inverse chart Gram matrix.
 -/
+
+public section
 
 open scoped Manifold ContDiff RealInnerProductSpace
 
